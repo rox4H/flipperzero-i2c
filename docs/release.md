@@ -1,39 +1,51 @@
-# Release checklist
+# Release and catalog submission
 
-I2C Screens 0.1.0 is an independent community application. Its code and metadata are prepared; it is not yet published in the Flipper Apps Catalog.
+Source version: **0.1.0**. FAP/catalog version: **0.1** (major.minor).
+
+## Initial submission
+
+- Catalog PR: [Add I2C Screens 0.1 (GPIO) #1472](https://github.com/flipperdevices/flipper-application-catalog/pull/1472).
+- Status at documentation review: open, pending moderation; not yet published.
+- Submitted source: [276b579](https://github.com/rox4H/flipperzero-i2c/commit/276b5796157775bd74c294f2b376a4a23670dbc9).
+- [Build and official bundler validation](https://github.com/rox4H/flipperzero-i2c/actions/runs/48332024536): successful.
+- Manifest: [applications/GPIO/i2c_screens/manifest.yml](https://github.com/rox4H/flipper-application-catalog/blob/rox4H/i2c_screens_0.1.0/applications/GPIO/i2c_screens/manifest.yml).
+
+The catalog manifest pins an immutable source commit. Documentation changes on other branches do not change the submitted bundle.
 
 ## Verification
 
-- [ ] Verify the final 0.1.0 source commit builds with the official SDK and passes host driver tests.
-- [x] Observe the updated main menu, display tests, backpack mapping and glyph editor on-device.
-- [x] Observe 100 successful ACK attempts out of 100 at address 0x27.
-- [ ] Verify remaining PCF8574 16x2 visual tests and controls, custom text/glyph output, navigation, disconnect/recovery and idle restoration on hardware.
-- [ ] Verify other modules (MCP23008, ST7032, SSD1306 and SH1106) separately; keep unverified profiles explicitly experimental.
-- [x] Include six supplied PNG device captures (512x256; identical decoded pixels).
+- [x] Official SDK build and mock driver tests.
+- [x] Official catalog bundler validation with --nolint.
+- [x] On-device installation and testing on PCF8574 16x2 at 0x27, including 100/100 successful ACK attempts.
+- [x] Six supplied PNG captures (512x256; identical decoded pixels).
+- [x] Public source repository and catalog PR submitted.
+- [ ] Catalog reviewer approval and publication.
+- [ ] Complete remaining hardware acceptance tests, including disconnect/recovery and idle restoration.
+- [ ] Hardware validation of MCP23008, ST7032, SSD1306 and SH1106 profiles (experimental).
 
-## Prepare the catalog manifest
+The author's checklist and fully AI-generated disclosure are recorded in the catalog PR. Reviewer checklist items belong to the catalog maintainers.
 
-1. The source repository contains six device PNG captures; see [the screenshot guide](../screenshots/README.md).
-2. Check that CI succeeds for the resulting source commit.
-3. From the source repository root, install Pillow and generate the manifest pinned to that commit:
+## Future updates
+
+1. Review the source changes, run host tests and test the actual supported hardware.
+2. Increment the FAP version for a new catalog release; keep the source version and changelog consistent with it.
+3. Capture real screenshots with qFlipper when the interface changes. Preserve their resolution and PNG format.
+4. Commit the source, then generate a manifest pinned to the intended commit:
 
    ```powershell
    py -m pip install Pillow
    py tools/prepare_catalog.py
    ```
 
-   On Linux/macOS, substitute python3 for py. The generator reads files from Git HEAD, not uncommitted changes. It checks image dimensions and PNG format and writes dist/catalog/manifest.yml. The official bundler performs its own pixel conversion.
+   On Linux/macOS, substitute python3 for py. The script reads committed files from HEAD and writes dist/catalog/manifest.yml.
 
-4. The source repository is public; review the source history and confirm licensing. The catalog service must be able to clone the exact source SHA.
-5. Fork [flipperdevices/flipper-application-catalog](https://github.com/flipperdevices/flipper-application-catalog), create branch rox4H/i2c_screens_0.1.0, and copy the generated manifest to applications/GPIO/i2c_screens/manifest.yml in that fork.
-6. Follow the [official validation instructions](https://github.com/flipperdevices/flipper-application-catalog/blob/main/documentation/Manifest.md#validating-manifest). From the catalog checkout, with dependencies and SDK installed, run:
+5. Confirm the build and catalog validation jobs pass. Follow the [official validation instructions](https://github.com/flipperdevices/flipper-application-catalog/blob/main/documentation/Manifest.md#validating-manifest). From the catalog checkout, with dependencies and SDK installed:
 
    ```powershell
    python tools/bundle.py --nolint applications/GPIO/i2c_screens/manifest.yml bundle.zip
    ```
 
-   Resolve any errors, including catalog lint and metadata checks, before submitting.
-7. Open one pull request in the official catalog. Suggested title: Add I2C Screens 0.1 (GPIO). Follow the [contribution guide](https://github.com/flipperdevices/flipper-application-catalog/blob/main/documentation/Contributing.md). Complete the author checklist truthfully and disclose AI-generated implementation and documentation. Do not mark the reviewer checklist.
-8. Optionally create a GitHub Release v0.1.0 and attach the FAP and checksum from a successful build of the exact source commit. A GitHub Release is not required for catalog submission.
+6. Update the manifest in a dedicated catalog fork branch, and open a PR following the [contribution guide](https://github.com/flipperdevices/flipper-application-catalog/blob/main/documentation/Contributing.md). Include accurate testing and AI usage disclosures.
+7. Monitor the PR for moderation feedback. Do not claim publication until the catalog confirms it.
 
-The source release version is 0.1.0; the FAP and catalog version is 0.1 (major.minor). GitHub Actions also runs the official bundler against the pinned source commit on pushes and manual dispatches. Do not submit catalog/manifest.yml.example unchanged. The generator fills the actual commit SHA and screenshot list. Publication requires catalog moderation.
+GitHub Releases are optional. Attach binaries and checksums from a passing build of the exact source commit if creating a release.

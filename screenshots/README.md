@@ -12,3 +12,5 @@ Six real device captures supplied by the maintainer in PNG format, 512x256 pixel
 | pin-mapping.png | Backpack mapping |
 
 For updates, capture the device using qFlipper's screenshot feature and retain the original PNG and resolution. The official bundler accepts 4x or 8x native resolution and converts the pixels using its own threshold; it does not require an exact two-color palette. See [official screenshot requirements](https://github.com/flipperdevices/flipper-application-catalog/blob/main/documentation/Manifest.md#screenshots).
+
+These six captures are referenced by the [initial catalog submission #1472](https://github.com/flipperdevices/flipper-application-catalog/pull/1472). The [official bundler validation](https://github.com/rox4H/flipperzero-i2c/actions/runs/48332024536) passed for the submitted source commit.

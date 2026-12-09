@@ -5,7 +5,9 @@
 
 A native Flipper Zero application for discovering, testing and controlling I2C character LCDs and OLED displays, without an Arduino or a computer during use.
 
-**Version 0.1.0 — initial public release candidate.** On-device observations include the main menu, display tests, backpack mapping, glyph editor and a 100/100 successful ACK diagnostic at 0x27 on a 16x2 LCD. These observations do not establish that all display functions or other driver profiles have been hardware-tested.
+**Version 0.1.0** (Flipper catalog version 0.1). Submitted to the official Flipper Apps Catalog: [PR #1472](https://github.com/flipperdevices/flipper-application-catalog/pull/1472) — pending review at the time of this documentation update.
+
+Tested on Flipper Zero with a PCF8574 16x2 LCD at address 0x27, including a 100/100 successful ACK diagnostic. Other controller profiles remain experimental. ACK confirms communication, not pixel integrity.
 
 ## Features
 
@@ -22,7 +24,7 @@ A native Flipper Zero application for discovering, testing and controlling I2C c
 
 | Driver | Typical 7-bit address | Geometry | Hardware status |
 | --- | --- | --- | --- |
-| HD44780 + PCF8574 / PCF8574A | 0x20–0x27 / 0x38–0x3F | 8x1, 8x2, 16x1, 16x2, 16x4, 20x2, 20x4, 40x2 | 16x2 at 0x27: UI and ACK observed; full acceptance pending |
+| HD44780 + PCF8574 / PCF8574A | 0x20–0x27 / 0x38–0x3F | 8x1, 8x2, 16x1, 16x2, 16x4, 20x2, 20x4, 40x2 | 16x2 at 0x27 tested; other variants unverified |
 | HD44780 + MCP23008 | 0x20–0x27 | Same character geometries | Experimental |
 | ST7032 | 0x3E | 8x1, 8x2, 16x1, 16x2 | Experimental |
 | SSD1306 | 0x3C / 0x3D | 128x32, 128x64 | Experimental |
@@ -71,7 +73,7 @@ See the [screenshot guide](screenshots/README.md).
 
 ## Installation
 
-The official catalog submission is not yet complete. Until then, build locally or download the FAP artifact from a successful [GitHub Actions build](https://github.com/rox4H/flipperzero-i2c/actions). The binary must match the Flipper firmware API.
+The app has been submitted to the official catalog ([PR #1472](https://github.com/flipperdevices/flipper-application-catalog/pull/1472)). Until approved and published, build locally or download the FAP artifact from a successful [GitHub Actions build](https://github.com/rox4H/flipperzero-i2c/actions). The binary must match the Flipper firmware API.
 
 ### Windows PowerShell
 
@@ -155,8 +157,16 @@ GitHub Actions runs the host tests and builds the FAP with uFBT. See [Contributi
 
 ## Catalog submission
 
-See the [release checklist](docs/release.md) for the original screenshot requirements and the manifest generator. The catalog submission is not yet published.
+The initial catalog submission is [PR #1472](https://github.com/flipperdevices/flipper-application-catalog/pull/1472). The submitted source commit is [276b579](https://github.com/rox4H/flipperzero-i2c/commit/276b5796157775bd74c294f2b376a4a23670dbc9); its [build and official bundle validation](https://github.com/rox4H/flipperzero-i2c/actions/runs/48332024536) passed. Catalog approval is separate from build success.
+
+See the [release guide](docs/release.md) for submission details and future updates.
+
+## AI usage disclosure
+
+The native C implementation, display drivers, user interface, diagnostic tools, automated tests and documentation were generated with AI under the maintainer's direction. The application uses official Flipper Zero GPIO and I2C APIs, separate display drivers, configurable hardware profiles, pixel and character rendering, communication diagnostics and display state restoration.
+
+The maintainer reviewed the code, compiled the application and performed on-device installation and hardware testing, as declared in the catalog submission.
 
 ## License
 
-MIT. This is an independent community project, not an official Flipper Devices product. 
+MIT. This is an independent community project, not an official Flipper Devices product.

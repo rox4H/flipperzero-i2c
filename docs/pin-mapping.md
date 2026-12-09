@@ -49,4 +49,4 @@ Do not randomly change the mapping on unidentified hardware; a successful ACK is
 - Backlight inverted: check polarity against the actual transistor or driver circuit.
 - Still uncertain: consult the module schematic or datasheet rather than testing arbitrary assignments.
 
-The normal PCF8574 LCD1602 at 0x27 uses the default profile; no mapping changes are usually necessary.
+The PCF8574 16x2 LCD at 0x27 used for the initial release was tested with the default profile. No mapping changes are usually necessary for standard backpacks. See the [README](../README.md) for the current hardware validation scope.
