@@ -1,0 +1,62 @@
+name: Build I2C Screens
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host driver tests
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -I. screen.c tests/host_test.c -o /tmp/i2c_screens_test
+          /tmp/i2c_screens_test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build tool
+        run: python -m pip install ufbt==0.2.6
+      - name: Build FAP
+        run: ufbt
+      - name: Calculate checksum
+        run: |
+          cd dist
+          sha256sum i2c_screens.fap > i2c_screens.fap.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i2c_screens
+          path: |
+            dist/i2c_screens.fap
+            dist/i2c_screens.fap.sha256
+          if-no-files-found: error
+  catalog:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch official catalog validator
+        run: |
+          git clone https://github.com/flipperdevices/flipper-application-catalog.git "$RUNNER_TEMP/flipper-catalog"
+          git -C "$RUNNER_TEMP/flipper-catalog" checkout --detach 0af617983889dcfb57aa64b5ec284009799df230
+          python -m pip install -r "$RUNNER_TEMP/flipper-catalog/tools/requirements.txt"
+      - name: Generate manifest for source commit
+        run: |
+          python tools/prepare_catalog.py --output "$RUNNER_TEMP/flipper-catalog/applications/GPIO/i2c_screens/manifest.yml"
+      - name: Validate with official catalog bundler
+        working-directory: ${{ runner.temp }}/flipper-catalog
+        run: python tools/bundle.py --nolint applications/GPIO/i2c_screens/manifest.yml bundle.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-bundle
+          path: |
+            ${{ runner.temp }}/flipper-catalog/bundle.zip
+            ${{ runner.temp }}/flipper-catalog/applications/GPIO/i2c_screens/manifest.yml
+          if-no-files-found: error

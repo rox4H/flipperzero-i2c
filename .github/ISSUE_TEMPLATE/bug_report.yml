@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a display, UI or build problem
+title: "[Bug] "
+body:
+  - type: input
+    id: firmware
+    attributes:
+      label: Flipper firmware and app version
+      placeholder: Official 1.5.1 / I2C Screens 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: display
+    attributes:
+      label: Controller, I2C address and display geometry
+      placeholder: PCF8574 / 0x27 / 16x2
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior, with reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Wiring, logs or screenshots (optional)
+      description: Remove personal information before uploading.

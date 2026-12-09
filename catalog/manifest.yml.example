@@ -1,0 +1,12 @@
+# Copy to applications/GPIO/i2c_screens/manifest.yml in the catalog fork.
+# Replace the placeholder AFTER committing real qFlipper screenshots.
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/rox4H/flipperzero-i2c.git
+    commit_sha: REPLACE_WITH_FULL_VALIDATED_SOURCE_COMMIT
+short_description: Test and control I2C LCD and OLED displays
+description: "@docs/description.md"
+changelog: "@docs/changelog.md"
+screenshots:
+  - screenshots/main.png
